@@ -1,7 +1,7 @@
 # Qt shell surfaces are composited over the wallpaper and open windows.
 [bar]
 background = "#102137"
-background-alpha = 0.78
+background-alpha = 0.66
 text = "#E9F4FC"
 active = "#FF96A8"
 size-horizontal = 34
@@ -40,14 +40,14 @@ scale-with-font = true
 
 [popups]
 background = "#14273A"
-background-alpha = 0.88
+background-alpha = 0.72
 border = "hyprland.active-border-foreground"
 border-width = 1
 border-alpha = 0.63
 
 [menu]
 background = "#132438"
-background-alpha = 0.90
+background-alpha = 0.70
 border = "hyprland.active-border-foreground"
 border-alpha = 0.64
 scrim = "#07111C"
@@ -60,7 +60,7 @@ selected-border-alpha = 0.72
 
 [launcher]
 background = "#132438"
-background-alpha = 0.90
+background-alpha = 0.70
 border = "hyprland.active-border-foreground"
 border-alpha = 0.64
 scrim = "#07111C"
@@ -73,7 +73,7 @@ selected-border-alpha = 0.72
 
 [notifications]
 background = "#172B40"
-background-alpha = 0.94
+background-alpha = 0.78
 border = "hyprland.active-border-foreground"
 border-width = 1
 border-alpha = 0.62
@@ -81,13 +81,17 @@ countdown = "#8FE5F3"
 
 [tooltip]
 background = "#102137"
-background-alpha = 0.97
+background-alpha = 0.82
 border = "hyprland.active-border"
 border-alpha = 0.52
 
+[polkit]
+background = "#14273A"
+background-alpha = 0.80
+
 [lock]
 background = "#14273A"
-background-alpha = 0.94
+background-alpha = 0.85
 placeholder = "#AAC4D4"
 border = "hyprland.active-border-foreground"
 border-active = "hyprland.active-border"

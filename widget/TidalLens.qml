@@ -34,10 +34,10 @@ AbstractButton {
             border.color: lens.visualFocus || lens.hovered ? "#dbf8ff" : "#9abcca"
             scale: lens.down ? 0.93 : 1
             gradient: Gradient {
-                GradientStop { position: 0; color: "#d57cabc0" }
-                GradientStop { position: 0.36; color: "#e12b4c63" }
-                GradientStop { position: 0.72; color: "#ef1b3851" }
-                GradientStop { position: 1; color: "#da547a94" }
+                GradientStop { position: 0; color: "#a87cabc0" }
+                GradientStop { position: 0.36; color: "#b32b4c63" }
+                GradientStop { position: 0.72; color: "#c41b3851" }
+                GradientStop { position: 1; color: "#ad547a94" }
             }
             Behavior on scale { NumberAnimation { duration: 90 } }
         }

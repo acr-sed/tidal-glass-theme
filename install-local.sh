@@ -19,8 +19,13 @@ fail() { echo "$*" >&2; exit 1; }
 # Finish compatibility checks before touching any live configuration.
 [[ -f $look && ! -L $look ]] || fail "Expected a regular file at $look."
 if [[ -e $glass || -L $glass ]]; then
-  [[ -f $glass && ! -L $glass ]] && cmp -s "$repo/extras/tidal-glass.lua" "$glass" ||
-    fail "An existing $glass differs from this version."
+  [[ -f $glass && ! -L $glass ]] || fail "Expected a regular file at $glass."
+  if ! cmp -s "$repo/extras/tidal-glass.lua" "$glass"; then
+    # Only migrate the unmodified fragment shipped in 0.2.0.
+    previous_glass_sha=4cd48f70c36b7964eb6cc1af319078dd8f22892a37ea1575afdfea2956f81499
+    [[ $(sha256sum < "$glass") == "$previous_glass_sha  -" ]] ||
+      fail "Custom glass settings at $glass. Merge extras/tidal-glass.lua manually."
+  fi
 fi
 if [[ -e $hook || -L $hook ]]; then
   [[ -f $hook && ! -L $hook ]] && cmp -s "$repo/typography/tidal-glass-fonts" "$hook" ||
@@ -46,8 +51,12 @@ for dest in "$theme" "$plugin"; do
     git -C "$dest" remote set-url origin "$origin"
   fi
 done
-if [[ ! -e $glass ]]; then
-  install -m 0644 -- "$repo/extras/tidal-glass.lua" "$glass"
+if ! cmp -s "$repo/extras/tidal-glass.lua" "$glass"; then
+  stage=$(mktemp -- "$glass.tmp.XXXXXXXX")
+  trap 'rm -f -- "$stage"' EXIT
+  install -m 0644 -- "$repo/extras/tidal-glass.lua" "$stage"
+  mv -T -- "$stage" "$glass"
+  trap - EXIT
 fi
 if ! grep -Fxq -- "$load" "$look"; then
   backup=$(mktemp -- "$look.tidal-glass.XXXXXXXX")

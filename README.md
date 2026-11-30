@@ -32,12 +32,18 @@ The plugin runs in Omarchy’s Quickshell process. The button invokes `omarchy t
 For the complete look, clone a release and run the installer from your active Omarchy desktop session. Review `install-local.sh`, `extras/tidal-glass.lua` and `typography/tidal-glass-fonts` first.
 
 ```sh
-git clone --branch v0.2.0 https://github.com/acr-sed/tidal-glass-theme.git
+git clone --branch v0.2.1 https://github.com/acr-sed/tidal-glass-theme.git
 cd tidal-glass-theme
 ./install-local.sh
 ```
 
 The installer uses Git, Bash, jq, Fontconfig and Omarchy’s desktop commands. It installs the theme and widget, then adds a theme-switch hook for Fontconfig’s system UI aliases. It backs up `~/.config/hypr/looknfeel.lua` before adding a line that loads `~/.config/hypr/tidal-glass.lua`. The fragment enables rounded corners, layer blur and shadows only while this theme is active. Existing installations must be clean and at the same revision as the installer. Applications that cache fonts may need to be reopened.
+
+### Frosted backgrounds
+
+Hyprland blurs the backdrop of translucent windows, Wayland popups and input-method popups. The fragment also covers the transparent bar, dock, notification cards and shell panels. Clear padding around cards and the dim area outside the theme’s menus stay sharp. The compositor sees the surfaces an application submits. Translucent controls drawn inside an opaque application window need backdrop blur from that application.
+
+When upgrading the full installation, update both the theme and the plugin checkouts to this release, then run `./install-local.sh` from the matching release checkout. The installer upgrades the stock 0.2.0 fragment and reports a conflict if you customized it.
 
 ## Switch back and remove
 
