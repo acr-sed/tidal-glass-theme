@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Omarchy's theme-set hook. Re-read the active theme in case two switches overlap.
+set -euo pipefail
+font_dir="${XDG_CONFIG_HOME:-$HOME/.config}/fontconfig/conf.d"
+link="$font_dir/90-tidal-glass-ui.conf"
+source_file="$HOME/.config/omarchy/themes/tidal-glass/typography/system-ui.conf"
+theme_state="$HOME/.local/state/omarchy/current/theme.name"
+mkdir -p -- "$font_dir"
+exec 9< "$font_dir"
+flock 9
+if [[ -L $link && $(readlink -- "$link") == "$source_file" ]]; then
+  if [[ -f $theme_state && $(<"$theme_state") == tidal-glass ]]; then exit 0; fi
+  unlink -- "$link"
+elif [[ -f $theme_state && $(<"$theme_state") == tidal-glass ]]; then
+  [[ -f $source_file ]] || exit 0
+  ln -sT -- "$source_file" "$link"
+fi

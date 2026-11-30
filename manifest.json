@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.acr-sed.tidal-glass",
+  "name": "Tidal Glass",
+  "version": "0.2.0",
+  "author": "acr-sed",
+  "description": "Glass theme picker and desktop typography for Tidal Glass.",
+  "kinds": ["bar-widget", "service"],
+  "entryPoints": {"barWidget": "widget/TidalLens.qml", "service": "typography/Service.qml"},
+  "barWidget": {
+    "displayName": "Tidal Lens",
+    "description": "Theme picker shortcut",
+    "category": "Appearance",
+    "allowMultiple": false,
+    "defaultSection": "left"
+  }
+}

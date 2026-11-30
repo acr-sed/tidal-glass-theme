@@ -1,0 +1,109 @@
+# Qt shell surfaces are composited over the wallpaper and open windows.
+[bar]
+background = "#102137"
+background-alpha = 0.78
+text = "#E9F4FC"
+active = "#FF96A8"
+size-horizontal = 34
+size-vertical = 38
+scale-with-font = true
+
+[hyprland]
+active-border = "rgba(d8f7ffff) rgba(73d9edee) rgba(b4adf4ee) 35deg"
+active-border-foreground = "rgba(e9f4fcff) rgba(8fe5f3ee) rgba(b4adf4dd) 35deg"
+
+[controls]
+normal-color = "foreground"
+normal-fill-alpha = 0.06
+normal-border = "hyprland.active-border-foreground"
+normal-border-width = 1
+normal-border-alpha = 0.28
+hover-cursor-color = "accent"
+hover-cursor-fill-alpha = 0.12
+hover-cursor-border = "accent"
+hover-cursor-border-alpha = 0.70
+focus-color = "accent"
+focus-fill-alpha = 0.15
+focus-border = "accent"
+focus-border-width = 2
+focus-border-alpha = 0.95
+selected-color = "accent"
+selected-fill-alpha = 0.17
+selected-border = "accent"
+selected-border-width = 1
+selected-border-alpha = 0.65
+pressed-fill-alpha = 0.22
+
+[spacing]
+scale = 1.05
+scale-with-font = true
+
+[popups]
+background = "#14273A"
+background-alpha = 0.88
+border = "hyprland.active-border-foreground"
+border-width = 1
+border-alpha = 0.63
+
+[menu]
+background = "#132438"
+background-alpha = 0.90
+border = "hyprland.active-border-foreground"
+border-alpha = 0.64
+scrim = "#07111C"
+scrim-alpha = 0.34
+selected-background = "#8FE5F3"
+selected-background-alpha = 0.13
+selected-text = "#ECFBFF"
+selected-border = "hyprland.active-border"
+selected-border-alpha = 0.72
+
+[launcher]
+background = "#132438"
+background-alpha = 0.90
+border = "hyprland.active-border-foreground"
+border-alpha = 0.64
+scrim = "#07111C"
+scrim-alpha = 0.34
+selected-background = "#8FE5F3"
+selected-background-alpha = 0.13
+selected-text = "#ECFBFF"
+selected-border = "hyprland.active-border"
+selected-border-alpha = 0.72
+
+[notifications]
+background = "#172B40"
+background-alpha = 0.94
+border = "hyprland.active-border-foreground"
+border-width = 1
+border-alpha = 0.62
+countdown = "#8FE5F3"
+
+[tooltip]
+background = "#102137"
+background-alpha = 0.97
+border = "hyprland.active-border"
+border-alpha = 0.52
+
+[lock]
+background = "#14273A"
+background-alpha = 0.94
+placeholder = "#AAC4D4"
+border = "hyprland.active-border-foreground"
+border-active = "hyprland.active-border"
+border-error = "#FF96A8"
+border-alpha = 0.82
+selection = "#8FE5F3"
+selection-alpha = 0.30
+
+[image-picker]
+scrim = "#07111C"
+scrim-alpha = 0.46
+selected-border = "#8FE5F3"
+
+# Native Omarchy type scale. Personal shell font-size overrides take precedence.
+[font]
+base-size = 13
+
+[tidal-glass]
+ui-family = "Adwaita Sans"
