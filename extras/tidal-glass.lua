@@ -22,12 +22,13 @@ hl.config({
   },
 })
 
--- The bar window fits the bar. Its fully transparent mode still needs a backdrop.
+-- Omarchy's bar surface can span the whole screen. Only blur its painted strip.
 hl.layer_rule({
   match = { namespace = "^omarchy-bar$" },
   blur = true,
   blur_popups = true,
   xray = false,
+  ignore_alpha = 0.3,
 })
 
 -- These surfaces have clear margins around their painted cards.

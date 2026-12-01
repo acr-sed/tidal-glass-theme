@@ -8,12 +8,13 @@ AbstractButton {
 
     // Omarchy injects these properties when the widget joins a bar.
     property var bar: null
+    property var registeredBar: null
     property string moduleName: "io.github.acr-sed.tidal-glass"
     property var settings: ({})
+    property int heldButtons: Qt.NoButton
     readonly property int barSize: bar ? bar.barSize : 34
     readonly property bool vertical: bar ? bar.vertical : false
     readonly property real unit: Math.max(0.5, barSize / 34)
-    readonly property bool tooltipHovered: hovered && !pressed
 
     text: qsTr("Choose a theme")
     Accessible.name: text
@@ -23,16 +24,20 @@ AbstractButton {
     implicitHeight: vertical ? Math.round(46 * unit) : barSize
     padding: 0
     onClicked: triggerPress(Qt.LeftButton)
-    onTooltipHoveredChanged: {
-        if (!bar) return
-        if (tooltipHovered) bar.showTooltip(lens, text)
-        else bar.hideTooltip(lens)
+    onBarChanged: syncClickTarget()
+    Component.onCompleted: syncClickTarget()
+    Component.onDestruction: if (registeredBar) registeredBar.unregisterClickTarget(lens)
+
+    function syncClickTarget() {
+        if (registeredBar === bar) return
+        if (registeredBar) registeredBar.unregisterClickTarget(lens)
+        registeredBar = bar
+        if (registeredBar) registeredBar.registerClickTarget(lens)
     }
 
     // Omarchy's bar forwards clicks here after ruling out a drag.
-    function triggerPress(button: int) {
+    function triggerPress(button) {
         if (!bar || button !== Qt.LeftButton) return
-        bar.hideTooltip(lens)
         bar.run('theme=$(omarchy theme switcher) && [ -n "$theme" ] && omarchy theme set "$theme"')
     }
 
@@ -44,7 +49,7 @@ AbstractButton {
             radius: Math.min(width, height) / 2
             border.width: lens.visualFocus ? 2 : 1
             border.color: lens.visualFocus || lens.hovered ? "#dbf8ff" : "#9abcca"
-            scale: lens.down ? 0.93 : 1
+            scale: lens.down || (lens.heldButtons & Qt.LeftButton) ? 0.93 : 1
             gradient: Gradient {
                 GradientStop { position: 0; color: "#a87cabc0" }
                 GradientStop { position: 0.36; color: "#b32b4c63" }

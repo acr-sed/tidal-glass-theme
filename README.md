@@ -32,7 +32,7 @@ The plugin runs in Omarchy’s Quickshell process. It passes the selected theme 
 For the complete look, clone a release and run the installer from your active Omarchy desktop session. Review `install-local.sh`, `extras/tidal-glass.lua` and `typography/tidal-glass-fonts` first.
 
 ```sh
-git clone --branch v0.2.2 https://github.com/acr-sed/tidal-glass-theme.git
+git clone --branch v0.2.3 https://github.com/acr-sed/tidal-glass-theme.git
 cd tidal-glass-theme
 ./install-local.sh
 ```
@@ -43,7 +43,7 @@ The installer uses Git, Bash, jq, Fontconfig and Omarchy’s desktop commands. I
 
 Hyprland blurs the backdrop of translucent windows, Wayland popups and input-method popups. The fragment also covers the transparent bar, dock, notification cards and shell panels. Clear padding around cards and the dim area outside the theme’s menus stay sharp. The compositor sees the surfaces an application submits. Translucent controls drawn inside an opaque application window need backdrop blur from that application.
 
-When upgrading the full installation, update both the theme and the plugin checkouts to this release, then run `./install-local.sh` from the matching release checkout. The installer upgrades the stock 0.2.0 fragment and reports a conflict if you customized it.
+When upgrading the full installation, update both the theme and the plugin checkouts to this release, then run `./install-local.sh` from the matching release checkout. The installer upgrades unmodified fragments from releases 0.2.0 through 0.2.2 and reports a conflict if you customized the fragment.
 
 ## Switch back and remove
 

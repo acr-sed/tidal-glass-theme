@@ -21,10 +21,12 @@ fail() { echo "$*" >&2; exit 1; }
 if [[ -e $glass || -L $glass ]]; then
   [[ -f $glass && ! -L $glass ]] || fail "Expected a regular file at $glass."
   if ! cmp -s "$repo/extras/tidal-glass.lua" "$glass"; then
-    # Only migrate the unmodified fragment shipped in 0.2.0.
-    previous_glass_sha=4cd48f70c36b7964eb6cc1af319078dd8f22892a37ea1575afdfea2956f81499
-    [[ $(sha256sum < "$glass") == "$previous_glass_sha  -" ]] ||
-      fail "Custom glass settings at $glass. Merge extras/tidal-glass.lua manually."
+    # Migrate only unmodified fragments from 0.2.0 or 0.2.1–0.2.2.
+    case $(sha256sum < "$glass") in
+      "4cd48f70c36b7964eb6cc1af319078dd8f22892a37ea1575afdfea2956f81499  -"|\
+      "8579d7aa59368824d0cb0d0a8ca9afc13c0e861b7a15bfb42e4be4cb4ec94ca9  -") ;;
+      *) fail "Custom glass settings at $glass. Merge extras/tidal-glass.lua manually." ;;
+    esac
   fi
 fi
 if [[ -e $hook || -L $hook ]]; then

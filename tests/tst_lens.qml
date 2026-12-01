@@ -13,10 +13,10 @@ Item {
         property int barSize: 34
         property bool vertical: false
         property var commands: []
-        property string tooltip: ""
+        property Item clickTarget: null
         function run(value) { commands = commands.concat(value) }
-        function showTooltip(target, value) { if (target === lens) tooltip = value }
-        function hideTooltip(target) { if (target === lens) tooltip = "" }
+        function registerClickTarget(target) { clickTarget = target }
+        function unregisterClickTarget(target) { if (clickTarget === target) clickTarget = null }
     }
 
     TidalLens {
@@ -30,7 +30,9 @@ Item {
         id: barPointer
         anchors.fill: lens
         enabled: false
-        onClicked: mouse => lens.triggerPress(mouse.button)
+        onClicked: mouse => {
+            if (host.clickTarget) host.clickTarget.triggerPress(mouse.button)
+        }
     }
 
     TestCase {
@@ -45,6 +47,7 @@ Item {
         }
         function test_barClick() {
             barPointer.enabled = true
+            compare(host.clickTarget, lens)
             mouseClick(lens)
             compare(host.commands, [scene.themeCommand])
         }
@@ -57,17 +60,11 @@ Item {
             keyClick(Qt.Key_Space)
             compare(host.commands, [scene.themeCommand])
         }
-        function test_tooltip() {
-            barPointer.enabled = true
-            mouseMove(lens)
-            compare(host.tooltip, lens.text)
-            mouseClick(lens)
-            compare(host.tooltip, "")
-            mouseMove(scene, 0, 0)
-            mouseMove(lens)
-            compare(host.tooltip, lens.text)
-            mouseMove(scene, 0, 0)
-            compare(host.tooltip, "")
+        function test_reconnectBar() {
+            lens.bar = null
+            compare(host.clickTarget, null)
+            lens.bar = host
+            compare(host.clickTarget, lens)
         }
         function test_vertical() {
             host.vertical = true
