@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "io.github.acr-sed.tidal-glass",
   "name": "Tidal Glass",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "author": "acr-sed",
   "description": "Glass theme picker and desktop typography for Tidal Glass.",
   "kinds": ["bar-widget", "service"],

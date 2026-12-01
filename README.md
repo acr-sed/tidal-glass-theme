@@ -21,7 +21,7 @@ omarchy theme install https://github.com/acr-sed/tidal-glass-theme.git
 omarchy plugin add https://github.com/acr-sed/tidal-glass-theme.git --enable
 ```
 
-The plugin runs in Omarchy’s Quickshell process. The button invokes `omarchy theme switcher`. The typography service applies the shell’s font while Tidal Glass is selected, then restores the previous family when the theme changes. The plugin requires no account, network service or credentials.
+The plugin runs in Omarchy’s Quickshell process. It passes the selected theme to `omarchy theme set`. The typography service applies the shell’s font while Tidal Glass is selected, then restores the previous family when the theme changes. The plugin requires no account, network service or credentials.
 
 ## Appearance
 
@@ -32,7 +32,7 @@ The plugin runs in Omarchy’s Quickshell process. The button invokes `omarchy t
 For the complete look, clone a release and run the installer from your active Omarchy desktop session. Review `install-local.sh`, `extras/tidal-glass.lua` and `typography/tidal-glass-fonts` first.
 
 ```sh
-git clone --branch v0.2.1 https://github.com/acr-sed/tidal-glass-theme.git
+git clone --branch v0.2.2 https://github.com/acr-sed/tidal-glass-theme.git
 cd tidal-glass-theme
 ./install-local.sh
 ```

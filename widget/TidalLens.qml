@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Controls.Basic
 
@@ -5,12 +7,13 @@ AbstractButton {
     id: lens
 
     // Omarchy injects these properties when the widget joins a bar.
-    property QtObject bar: null
+    property var bar: null
     property string moduleName: "io.github.acr-sed.tidal-glass"
     property var settings: ({})
     readonly property int barSize: bar ? bar.barSize : 34
     readonly property bool vertical: bar ? bar.vertical : false
     readonly property real unit: Math.max(0.5, barSize / 34)
+    readonly property bool tooltipHovered: hovered && !pressed
 
     text: qsTr("Choose a theme")
     Accessible.name: text
@@ -19,10 +22,19 @@ AbstractButton {
     implicitWidth: vertical ? barSize : Math.round(46 * unit)
     implicitHeight: vertical ? Math.round(46 * unit) : barSize
     padding: 0
-    onClicked: if (bar) bar.run("omarchy theme switcher")
-    ToolTip.text: text
-    ToolTip.visible: hovered && !pressed
-    ToolTip.delay: 650
+    onClicked: triggerPress(Qt.LeftButton)
+    onTooltipHoveredChanged: {
+        if (!bar) return
+        if (tooltipHovered) bar.showTooltip(lens, text)
+        else bar.hideTooltip(lens)
+    }
+
+    // Omarchy's bar forwards clicks here after ruling out a drag.
+    function triggerPress(button: int) {
+        if (!bar || button !== Qt.LeftButton) return
+        bar.hideTooltip(lens)
+        bar.run('theme=$(omarchy theme switcher) && [ -n "$theme" ] && omarchy theme set "$theme"')
+    }
 
     background: Item {
         Rectangle {
